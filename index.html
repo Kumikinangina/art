@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Code Sakura</title>
+<style>
+@font-face { font-family: 'JB'; src: url('fonts/jetbrains-mono-latin-400-normal.woff2'); }
+@font-face { font-family: 'SG'; src: url('fonts/space-grotesk-latin-600-normal.woff2'); font-weight: 600; }
+@font-face { font-family: 'SG'; src: url('fonts/space-grotesk-latin-500-normal.woff2'); font-weight: 500; }
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:720px;height:1280px;overflow:hidden;background:#060609;color:#fff}
+#win{position:absolute;left:18px;top:64px;width:684px;height:660px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:#000;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#bar{height:32px;display:flex;align-items:center;gap:7px;padding:0 12px;font:12px JB;color:#8b8fa3;background:#0c0d12;border-bottom:1px solid rgba(255,255,255,.06)}
+#bar i{width:10px;height:10px;border-radius:50%;display:block}
+#bar span{flex:1;text-align:center}
+#bar b{font-weight:400;color:#e9eaf0}#bar .h{color:#ff6b8b}#bar .c{color:#5fb4ff}#bar .j{color:#ffd166}
+#bar em{font-style:normal;color:#555a6b;font-size:10.5px}
+#gl{position:absolute;left:0;top:32px;width:684px;height:596px}
+#tabs{position:absolute;left:0;right:0;bottom:0;height:32px;display:flex;align-items:center;gap:20px;padding:0 14px;font:11.5px JB;color:#4c4f60;background:#0a0b10;border-top:1px solid rgba(255,255,255,.06)}
+#tabs b{font-weight:400;display:flex;align-items:center;gap:6px}
+#tabs b::before{content:'';width:7px;height:7px;border-radius:50%;background:#2c2f3c}
+#tabs b.done{color:#a9acbb}#tabs b.done::before{background:#5ee08f}
+#tabs b.on{color:#fff}#tabs b.on::before{background:#ff9cc6;box-shadow:0 0 8px #ff9cc6}
+#tabs .t{margin-left:auto;color:#555a6b}
+#prog{position:absolute;left:0;bottom:31px;height:2px;background:linear-gradient(90deg,#6dff8a,#ff9cc6)}
+#pov{position:absolute;top:742px;left:30px;right:30px;text-align:center;font:600 29px/1.3 SG;letter-spacing:-.2px}
+#pov svg{width:30px;height:30px;vertical-align:-6px;margin-left:4px}
+#ed{position:absolute;left:18px;top:842px;width:684px;height:410px;border-radius:14px;background:#0b0c11;border:1px solid rgba(255,255,255,.08);overflow:hidden}
+#ebar{height:30px;display:flex;align-items:center;gap:7px;padding:0 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+#ebar i{width:9px;height:9px;border-radius:50%;display:block}
+#ftabs{display:flex;height:30px;border-bottom:1px solid rgba(255,255,255,.06);font:11.5px JB;color:#6b6f80}
+#ftabs div{padding:0 16px;display:flex;align-items:center;gap:6px;border-right:1px solid rgba(255,255,255,.05)}
+#ftabs div.on{color:#fff;background:#11131a;box-shadow:inset 0 -2px 0 #ff9cc6}
+#side{position:absolute;left:0;top:60px;bottom:22px;width:120px;border-right:1px solid rgba(255,255,255,.05);font:10.5px/22px JB;color:#6b6f80;padding:8px 10px}
+#side div.on{color:#fff}
+#code{position:absolute;left:120px;top:60px;right:0;bottom:22px;padding-top:6px;font:12.5px/21px JB;white-space:pre;overflow:hidden}
+.ln{padding-left:40px;position:relative;color:#d4d6e0}.ln .n{position:absolute;left:0;width:28px;text-align:right;color:#3e4152}
+.ln.cur{background:rgba(255,156,198,.06)}.ln.cur .n{color:#a9acbb}
+.k{color:#c792ea}.f{color:#82aaff}.nu{color:#f78c6c}.c{color:#5d6278;font-style:italic}.s{color:#c3e88d}.p{color:#89ddff}.tg{color:#f07178}.at{color:#ffcb6b}.pr{color:#82aaff}
+.cur-b{display:inline-block;width:2px;height:15px;background:#fff;vertical-align:-3px}
+#status{position:absolute;left:0;right:0;bottom:0;height:22px;border-top:1px solid rgba(255,255,255,.06);font:10px JB;color:#6b6f80;display:flex;align-items:center;gap:14px;padding:0 12px}
+#status .g{color:#5ee08f}
+
+/* Shared flower page navigation */
+.flower-nav {
+  position: fixed;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100vw - 12px);
+  padding: 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  white-space: nowrap;
+  background: rgba(12, 14, 20, .78);
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .32);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font: 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.flower-nav::-webkit-scrollbar { display: none; }
+.flower-nav a {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  color: rgba(255, 255, 255, .78);
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+.flower-nav a:hover, .flower-nav a:focus-visible {
+  color: #fff;
+  background: rgba(255, 255, 255, .10);
+  outline: none;
+}
+.flower-nav a[aria-current="page"] {
+  color: #fff;
+  background: rgba(255, 143, 183, .20);
+  border-color: rgba(255, 180, 205, .42);
+}
+@media (max-width: 520px) {
+  .flower-nav { gap: 2px; padding: 3px; font-size: 11px; }
+  .flower-nav a { padding: 6px 8px; }
+}
+
+/* Shared first-visit welcome popup */
+.flower-welcome[hidden] { display: none !important; }
+.flower-welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(5, 6, 10, .74);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .3s ease, visibility 0s linear .3s;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.flower-welcome.flower-welcome--open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity .3s ease;
+}
+.flower-welcome__card {
+  position: relative;
+  width: min(100%, 520px);
+  padding: clamp(28px, 6vw, 46px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 225, 233, .16);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(34, 31, 40, .88), rgba(20, 22, 29, .84));
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  color: #f4edf0;
+  text-align: center;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .48), inset 0 1px rgba(255, 255, 255, .07);
+  transform: translateY(16px) scale(.98);
+  transition: transform .34s cubic-bezier(.2, .75, .25, 1);
+}
+.flower-welcome__card::before {
+  position: absolute;
+  top: 0;
+  left: 18%;
+  right: 18%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(218, 150, 169, .68), transparent);
+  content: "";
+}
+.flower-welcome--open .flower-welcome__card { transform: translateY(0) scale(1); }
+.flower-welcome__eyebrow {
+  margin: 0 0 13px;
+  color: #d59aaa;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+.flower-welcome__title {
+  margin: 0 0 16px;
+  color: #f4e9ed;
+  font: 500 clamp(25px, 5.5vw, 34px)/1.18 Georgia, "Times New Roman", serif;
+  letter-spacing: -.025em;
+}
+.flower-welcome__message {
+  max-width: 48ch;
+  margin: 0 auto 27px;
+  color: rgba(235, 229, 233, .78);
+  font: 15px/1.72 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.flower-welcome__credit {
+  display: block;
+  width: fit-content;
+  margin: 18px auto 0;
+  color: #dda6b6;
+  font: 500 12px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: .025em;
+  text-decoration: underline;
+  text-decoration-color: rgba(221, 166, 182, .68);
+  text-underline-offset: 3px;
+  text-shadow: 0 0 7px rgba(215, 137, 163, .24);
+  animation: flower-welcome-credit-glow 3s ease-in-out infinite;
+  transition: color .2s ease, text-shadow .2s ease, transform .2s ease;
+  -webkit-tap-highlight-color: rgba(221, 166, 182, .18);
+}
+.flower-welcome__credit:hover {
+  color: #f0c1cf;
+  text-shadow: 0 0 9px rgba(229, 154, 180, .52), 0 0 18px rgba(200, 111, 143, .28);
+  transform: translateY(-1px);
+}
+.flower-welcome__credit:active { transform: scale(.98); }
+.flower-welcome__credit:focus-visible {
+  outline: 2px solid rgba(229, 173, 189, .78);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+@keyframes flower-welcome-credit-glow {
+  0%, 100% { text-shadow: 0 0 6px rgba(215, 137, 163, .22); }
+  50% { text-shadow: 0 0 10px rgba(229, 154, 180, .48), 0 0 18px rgba(200, 111, 143, .24); }
+}
+.flower-welcome__start {
+  appearance: none;
+  min-height: 45px;
+  padding: 11px 25px;
+  border: 1px solid rgba(226, 168, 184, .48);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #a96f82, #895f72);
+  color: #fff8fa;
+  box-shadow: 0 8px 24px rgba(93, 51, 67, .30), inset 0 1px rgba(255,255,255,.13);
+  cursor: pointer;
+  font: 600 13px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: .015em;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+.flower-welcome__start:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 27px rgba(93, 51, 67, .38), inset 0 1px rgba(255,255,255,.16);
+}
+.flower-welcome__start:focus-visible {
+  outline: 2px solid rgba(229, 173, 189, .78);
+  outline-offset: 4px;
+}
+@media (max-width: 520px) {
+  .flower-welcome { padding: 16px; }
+  .flower-welcome__card { border-radius: 18px; }
+  .flower-welcome__message { font-size: 14px; line-height: 1.65; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flower-welcome, .flower-welcome__card, .flower-welcome__start { transition-duration: .01ms; }
+  .flower-welcome__credit { animation: none; transition-duration: .01ms; }
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+
+<div class="flower-welcome" id="flower-welcome" role="dialog" aria-modal="true" aria-labelledby="flower-welcome-title" aria-describedby="flower-welcome-message" aria-hidden="true" hidden>
+  <div class="flower-welcome__card">
+    <p class="flower-welcome__eyebrow" aria-hidden="true">A collection of digital worlds</p>
+    <h1 class="flower-welcome__title" id="flower-welcome-title">Welcome to My Creative World!</h1>
+    <p class="flower-welcome__message" id="flower-welcome-message">Step into a collection of digital art, interactive creations, and imaginative worlds. From blooming Sakura trees and botanical wonders to dark fantasy scenes and unique visual experiences, there's something different to discover on every page.</p>
+    <button class="flower-welcome__start" id="flower-welcome-start" type="button">Explore Now</button>
+    <a class="flower-welcome__credit" href="https://www.facebook.com/rootalocalhost" target="_blank" rel="noopener noreferrer">Developed by siarli_0</a>
+  </div>
+</div>
+<script>(()=>{const e="flowerWorldWelcomeSeen_v1";const t=document.getElementById("flower-welcome");const o=document.getElementById("flower-welcome-start");if(!t||!o)return;let r=false;try{r=window.localStorage.getItem(e)==="1"}catch(t){try{r=window.sessionStorage.getItem(e)==="1"}catch(e){}}if(r)return;t.hidden=false;t.setAttribute("aria-hidden","false");requestAnimationFrame(()=>{t.classList.add("flower-welcome--open");o.focus({preventScroll:true})});o.addEventListener("click",()=>{try{window.localStorage.setItem(e,"1")}catch(t){try{window.sessionStorage.setItem(e,"1")}catch(e){}}t.classList.remove("flower-welcome--open");t.setAttribute("aria-hidden","true");window.setTimeout(()=>{t.hidden=true},300)})})();</script>
+
+<nav class="flower-nav" aria-label="Flower pages">
+  <a href="index.html" aria-current="page">Home</a>
+  <a href="botanical-point-lines.html">Botanical Point Lines</a>
+  <a href="code-sakura.html">Code Sakura</a>
+  <a href="dead_knight.html">Dead Knight</a>
+  <a href="lilies.html">Lilies</a>
+  <a href="lycoris.html">Lycoris</a>
+  <a href="passiflora.html">Passiflora</a>
+  <a href="pinkblue.html">Pink Blue</a>
+  <a href="sakura.html">Sakura</a>
+  <a href="tulip.html">Tulip</a>
+</nav>
+
+<div id="win"><div id="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+<span><b>Code_Sakura</b> — <span class="h">HTML</span> · <span class="c">CSS</span> · <span class="j">JS</span></span><em>localhost:5173</em></div>
+<canvas id="gl"></canvas><div id="prog"></div>
+<div id="tabs"><b>Skeleton</b><b>Wood</b><b>Blossoms</b><b>Petals</b><span class="t" id="clock">00:00</span></div></div>
+<div id="pov">POV: your imagination grows a sakura out of code.<svg viewBox="0 0 40 40"><g transform="translate(20 20)">
+<path id="pt" d="M0 -2 C-6 -8 -6 -15 -2 -17 L0 -14 L2 -17 C6 -15 6 -8 0 -2Z" fill="#ffb3d1"/>
+<use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(288)"/>
+<circle r="3" fill="#ff6fa8"/></g></svg></div>
+<div id="ed"><div id="ebar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+<div id="ftabs"><div data-f="0">index.html</div><div data-f="1">style.css</div><div data-f="2">sakura.js</div></div>
+<div id="side">EXPLORER<br><div data-f="0">  index.html</div><div data-f="1">  style.css</div><div data-f="2">  sakura.js</div></div>
+<div id="code"></div>
+<div id="status"><span class="g">● live</span><span id="lang">HTML</span><span>UTF-8</span><span id="pos">Ln 1, Col 1</span></div></div>
+<script type="module">import*as e from"three";import{EffectComposer as t}from"three/addons/postprocessing/EffectComposer.js";import{RenderPass as o}from"three/addons/postprocessing/RenderPass.js";import{UnrealBloomPass as n}from"three/addons/postprocessing/UnrealBloomPass.js";import{OutputPass as a}from"three/addons/postprocessing/OutputPass.js";const r=16;const s=(e,t,o)=>Math.max(t,Math.min(o,e)),i=(e,t,o)=>e+(t-e)*o;const l=(e,t,o)=>{const n=s((o-e)/(t-e),0,1);return n*n*(3-2*n)};const c=e=>()=>{e=Math.imul(e,1664525)+1013904223>>>0;return e/4294967296};const d=c(1717);const f=(t,o,n)=>new e.Vector3(t,o,n);const u=684,p=596;const h=document.getElementById("gl");const m=new e.WebGLRenderer({canvas:h,antialias:true,preserveDrawingBuffer:true});m.setPixelRatio(window.devicePixelRatio||1);m.setSize(u,p,false);m.toneMapping=e.ACESFilmicToneMapping;m.toneMappingExposure=1;const v=new e.Scene;v.background=new e.Color(0);v.fog=new e.Fog(0,18,40);const g=new e.PerspectiveCamera(42,u/p,.05,200);const w=new e.HemisphereLight(16770800,1708560,0);v.add(w);const y=new e.DirectionalLight(16773350,0);y.position.set(6,10,5);v.add(y);const S=new e.DirectionalLight(16751814,0);S.position.set(-6,5,-8);v.add(S);const b=[],x=[];let M=0;function A(e,t,o,n,a,r){const s=a<2?10:a<5?6:3,i=[e.clone()],l=[r];let c=e.clone(),u=t.clone();for(let e=1;e<=s;e++){const t=a<2?.16:.32;u.add(f((d()-.5)*t,(d()-.5)*t,(d()-.5)*t));if(a<2)u.add(f(Math.sin(e*.8+a)*.17,.04,Math.cos(e*.6)*.1));else if(a<6)u.add(f(u.x,0,u.z).normalize().multiplyScalar(.06)).add(f(0,.03,0));else u.add(f(0,-.035,0));u.normalize();c=c.clone().add(u.clone().multiplyScalar(o/s));i.push(c);l.push(r+o*e/s)}const p=r+o;M=Math.max(M,p);b.push({pts:i,ss:l,r0:n,r1:n*.68,depth:a});if(a>=9||n<.006){x.push({p:c,s:p,d:u.clone(),depth:a});return}const h=a===0?3:a<3?3:d()<.38?3:2;for(let e=0;e<h;e++){const t=f(d()-.5,d()-.5,d()-.5).cross(u).normalize();const r=(a===0?.55:.42)+d()*.45;const s=u.clone().applyAxisAngle(t,r).applyAxisAngle(u,e*2.1+d());if(a<4)s.y=Math.max(s.y,.12);s.normalize();A(c,s,o*(.7+d()*.12),n*(.6+d()*.08),a+1,p)}if(a>=4&&a<8&&d()<.7){const e=1+(d()*(i.length-2)|0),t=u.clone().applyAxisAngle(f(d()-.5,d()-.5,d()-.5).normalize(),.9).normalize();A(i[e],t,o*.55,n*.45,a+2,l[e])}}A(f(0,.2,0),f(.12,1,.05).normalize(),1.55,.34,0,0);const C=e=>e/M;const P={uGrow:{value:0},uWood:{value:0},uBloom:{value:0},uTime:{value:0}};{const t=[],o=[],n=[];for(const e of b)for(let a=1;a<e.pts.length;a++){const r=e.pts[a-1],s=e.pts[a];t.push(r.x,r.y,r.z,s.x,s.y,s.z);o.push(C(e.ss[a-1]),C(e.ss[a]));n.push(e.depth,e.depth)}const a=new e.BufferGeometry;a.setAttribute("position",new e.Float32BufferAttribute(t,3));a.setAttribute("aS",new e.Float32BufferAttribute(o,1));a.setAttribute("aD",new e.Float32BufferAttribute(n,1));const r=new e.ShaderMaterial({uniforms:P,transparent:true,depthWrite:false,blending:e.AdditiveBlending,vertexShader:`attribute float aS; attribute float aD; varying float vS; varying float vD; void main(){ vS=aS; vD=aD; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,fragmentShader:`uniform float uGrow; uniform float uWood; varying float vS; varying float vD;\n      void main(){ if(vS>uGrow) discard;\n        float front = smoothstep(.06,0.,uGrow-vS);                 // bright at the growing tips\n        vec3 cyan = vec3(.42,1.,.5)*(.45+1.2*front);\n        float wood = step(vS,uWood);                                // replaced by wood behind the wood front\n        vec3 bark = vec3(.16,.1,.08);\n        float a = mix(.4, 1., front) * (vD>6.?.6:.9);\n        gl_FragColor = vec4(mix(cyan, bark, wood), mix(a, vD>5.? .85 : 0., wood)); }`});v.add(new e.LineSegments(a,r))}function T(t){const o=new e.CatmullRomCurve3(t.pts),n=t.pts.length*3,a=t.depth<2?10:7;const r=new e.TubeGeometry(o,n,1,a,false);const s=r.attributes.position,l=new Float32Array(s.count),c=r.attributes.normal;for(let e=0;e<=n;e++){const r=e/n,d=i(t.r0,t.r1,r),f=o.getPointAt(r);for(let o=0;o<=a;o++){const n=e*(a+1)+o;s.setXYZ(n,f.x+c.getX(n)*d,f.y+c.getY(n)*d,f.z+c.getZ(n)*d);l[n]=C(i(t.ss[0],t.ss[t.ss.length-1],r))}}r.setAttribute("aS",new e.BufferAttribute(l,1));r.computeVertexNormals();return r}const B=(()=>{const t=document.createElement("canvas");t.width=256;t.height=256;const o=t.getContext("2d"),n=c(3);o.fillStyle="#3b2a22";o.fillRect(0,0,256,256);for(let e=0;e<700;e++){o.strokeStyle=`rgba(${n()<.5?"20,12,10":"95,70,58"},${.25+n()*.4})`;o.lineWidth=1+n()*2.5;const e=n()*256;o.beginPath();o.moveTo(e,n()*256);o.lineTo(e+(n()-.5)*8,n()*256);o.stroke()}const a=new e.CanvasTexture(t);a.wrapS=a.wrapT=e.RepeatWrapping;a.repeat.set(3,2);a.colorSpace=e.SRGBColorSpace;return a})();const R=new e.ShaderMaterial({uniforms:P,wireframe:true,transparent:true,depthWrite:false,blending:e.AdditiveBlending,vertexShader:`attribute float aS; varying float vS; void main(){ vS=aS; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,fragmentShader:`uniform float uGrow; uniform float uWood; varying float vS; void main(){ if(vS>uGrow || vS<uWood) discard; float f=smoothstep(.05,0.,uGrow-vS); gl_FragColor=vec4(vec3(.42,1.,.5)*(.45+.8*f),.13); }`});const z=new e.MeshStandardMaterial({map:B,color:11901578,roughness:.9,metalness:0});z.onBeforeCompile=e=>{e.uniforms.uWood=P.uWood;e.vertexShader="attribute float aS; varying float vS;\n"+e.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nvS = aS;");e.fragmentShader="uniform float uWood; varying float vS;\n"+e.fragmentShader.replace("void main() {","void main() {\nif (vS > uWood) discard;")};for(const t of b)if(t.depth<=5){const o=T(t);v.add(new e.Mesh(o,z));if(t.depth<=2)v.add(new e.Mesh(o,R))}const G=(()=>{const t=document.createElement("canvas");t.width=t.height=64;const o=t.getContext("2d");o.translate(32,32);for(let e=0;e<5;e++){o.save();o.rotate(e*Math.PI*2/5);const t=o.createLinearGradient(0,0,0,-28);t.addColorStop(0,"#c8c8c8");t.addColorStop(.45,"#f2f2f2");t.addColorStop(1,"#ffffff");o.fillStyle=t;o.beginPath();o.moveTo(0,-2);o.bezierCurveTo(-13,-10,-11,-27,-3,-29);o.lineTo(0,-25);o.lineTo(3,-29);o.bezierCurveTo(11,-27,13,-10,0,-2);o.fill();o.restore()}o.fillStyle="#8a8a8a";o.beginPath();o.arc(0,0,4,0,7);o.fill();o.fillStyle="#ffe08a";for(let e=0;e<8;e++){const t=e/8*6.283;o.beginPath();o.arc(Math.cos(t)*7,Math.sin(t)*7,1.2,0,7);o.fill()}const n=new e.CanvasTexture(t);n.colorSpace=e.SRGBColorSpace;return n})();const E=["#e8407e","#ff4f8b","#ff6f9f","#ff8fb5","#ffa6c4","#ffbcd3","#ffd2e1","#ffe4ee","#f26fa0","#d9467f"].map(t=>new e.Color(t));const D=[];for(const e of x){const t=e.depth>=8?3:2;for(let o=0;o<t;o++)D.push([e.p.x+(d()-.5)*.32,e.p.y+(d()-.35)*.24,e.p.z+(d()-.5)*.32,C(e.s),d()])}for(const e of b)if(e.depth>=6)for(let t=1;t<e.pts.length;t++)if(d()<.3){const o=e.pts[t];D.push([o.x+(d()-.5)*.2,o.y+(d()-.5)*.16,o.z+(d()-.5)*.2,C(e.ss[t]),d()])}{const t=new e.BufferGeometry,o=new Float32Array(D.length*3),n=new Float32Array(D.length),a=new Float32Array(D.length),r=new Float32Array(D.length*3);D.forEach((e,t)=>{o[t*3]=e[0];o[t*3+1]=e[1];o[t*3+2]=e[2];n[t]=e[3];a[t]=e[4];const s=(Math.floor(e[0]*1.6)*7+Math.floor(e[1]*1.6)*13+Math.floor(e[2]*1.6)*5+(d()<.35?d()*4|0:0))%E.length,i=E[(s+E.length)%E.length];r[t*3]=i.r;r[t*3+1]=i.g;r[t*3+2]=i.b});t.setAttribute("aC",new e.BufferAttribute(r,3));t.setAttribute("position",new e.BufferAttribute(o,3));t.setAttribute("aS",new e.BufferAttribute(n,1));t.setAttribute("aR",new e.BufferAttribute(a,1));const s=new e.ShaderMaterial({uniforms:{...P,uTex:{value:G},uPx:{value:(window.devicePixelRatio||1)*p}},transparent:true,depthWrite:false,vertexShader:`attribute float aS; attribute float aR; attribute vec3 aC; varying vec3 vC; uniform float uBloom; uniform float uTime; uniform float uPx; varying float vA; varying float vR; varying float vRot;\n      void main(){ float open = smoothstep(aS*.75 + aR*.22, aS*.75 + aR*.22 + .08, uBloom); vA = open; vR = aR; vC = aC;\n        vec3 p = position + vec3(sin(uTime*1.3+aR*30.)*.025, 0., cos(uTime*1.1+aR*20.)*.025);\n        vec4 mv = modelViewMatrix*vec4(p,1.); gl_Position = projectionMatrix*mv;\n        gl_PointSize = min((.12 + aR*.07) * open * uPx * .55 / -mv.z, 26. * uPx / 596.); vRot = aR*6.283 + uTime*.2; }`,fragmentShader:`uniform sampler2D uTex; varying float vA; varying float vR; varying float vRot; varying vec3 vC;\n      void main(){ if(vA<.01) discard; vec2 c = gl_PointCoord-.5; float s=sin(vRot), co=cos(vRot); c = mat2(co,-s,s,co)*c;\n        vec4 t = texture2D(uTex, c+.5); if(t.a<.05) discard;\n        vec3 col = t.rgb * vC * 1.05;                       // bright petals -> soft bloom glow\n        gl_FragColor = vec4(col, t.a*vA); }`});v.add(new e.Points(t,s))}const F=(()=>{const t=document.createElement("canvas");t.width=32;t.height=48;const o=t.getContext("2d");const n=o.createLinearGradient(0,48,0,0);n.addColorStop(0,"#d8d8d8");n.addColorStop(1,"#ffffff");o.fillStyle=n;o.beginPath();o.moveTo(16,46);o.bezierCurveTo(-4,30,2,4,12,2);o.lineTo(16,7);o.lineTo(20,2);o.bezierCurveTo(30,4,36,30,16,46);o.fill();const a=new e.CanvasTexture(t);a.colorSpace=e.SRGBColorSpace;return a})();const W=1400,$=new e.InstancedMesh(new e.PlaneGeometry(.09,.13),new e.MeshBasicMaterial({map:F,transparent:true,side:e.DoubleSide,depthWrite:false,color:16777215}),W);$.frustumCulled=false;v.add($);for(let t=0;t<W;t++)$.setColorAt(t,E[d()*E.length|0].clone().lerp(new e.Color(1,1,1),.25));const k=[...Array(W)].map(()=>{const e=D[d()*D.length|0];return{x:e[0],y:e[1],z:e[2],o:d()*6,sp:.35+d()*.45,sw:.3+d()*.5,ph:d()*6.28,rx:d()*3,ry:d()*3}});const _=new e.Object3D;const j=2600;{const t=new e.BufferGeometry,o=new Float32Array(j*3),n=new Float32Array(j);for(let e=0;e<j;e++){const t=Math.sqrt(d())*4.8,a=d()*6.283;o[e*3]=Math.cos(a)*t+.6;o[e*3+1]=.03;o[e*3+2]=Math.sin(a)*t;n[e]=d()}t.setAttribute("position",new e.BufferAttribute(o,3));t.setAttribute("aR",new e.BufferAttribute(n,1));var L=new e.Points(t,new e.ShaderMaterial({uniforms:{uT:{value:0},uTex:{value:F},uPx:{value:(window.devicePixelRatio||1)*p}},transparent:true,depthWrite:false,vertexShader:`attribute float aR; uniform float uT; uniform float uPx; varying float vA; varying float vK; void main(){ vA = step(aR, uT); vK = fract(aR*37.); vec4 mv=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*mv; gl_PointSize = .09*uPx*.55/-mv.z; }`,fragmentShader:`uniform sampler2D uTex; varying float vA; varying float vK; void main(){ if(vA<.5) discard; vec4 t=texture2D(uTex, gl_PointCoord); if(t.a<.1) discard; vec3 pk = mix(vec3(1.,.42,.62), vec3(1.,.82,.9), vK); gl_FragColor=vec4(t.rgb*pk*.6, t.a*.85); }`}));v.add(L)}const I=new e.Group;v.add(I);const V=new e.MeshStandardMaterial({color:5592668,roughness:.95,flatShading:true,transparent:true,opacity:0});const q=new e.MeshBasicMaterial({color:7208842,wireframe:true,transparent:true,opacity:0,blending:e.AdditiveBlending,depthWrite:false});for(let t=0;t<14;t++){const t=d()*6.283,o=.45+d()*1.4,n=.14+d()*.3,a=new e.DodecahedronGeometry(n,0);a.scale(1,.55+d()*.3,1);const r=new e.Mesh(a,V);r.position.set(Math.cos(t)*o,n*.25,Math.sin(t)*o);r.rotation.set(d()*3,d()*3,d()*3);I.add(r);const s=new e.Mesh(a,q);s.position.copy(r.position);s.rotation.copy(r.rotation);I.add(s)}const H=new e.Mesh(new e.CircleGeometry(9,64),new e.MeshStandardMaterial({color:854539,roughness:1,transparent:true,opacity:0}));H.rotation.x=-Math.PI/2;v.add(H);const K=new e.Mesh(new e.RingGeometry(2,2.04,96),new e.MeshBasicMaterial({color:7208842,transparent:true,opacity:0,side:e.DoubleSide}));K.rotation.x=-Math.PI/2;K.position.y=.02;v.add(K);const N=500;{const t=new e.BufferGeometry,o=new Float32Array(N*3);for(let e=0;e<N;e++){o[e*3]=(d()-.5)*24;o[e*3+1]=d()*12;o[e*3+2]=(d()-.5)*24}t.setAttribute("position",new e.BufferAttribute(o,3));var U=new e.Points(t,new e.PointsMaterial({color:16766694,size:.035,transparent:true,opacity:0,depthWrite:false}));v.add(U)}const O=new t(m);O.setPixelRatio(window.devicePixelRatio||1);O.setSize(u,p);O.addPass(new o(v,g));const Y=new n(new e.Vector2(u,p),.7,.5,.55);O.addPass(Y);O.addPass(new a);const Z=[["index.html",`<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>Code Sakura</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <canvas id="sakura"></canvas>\n  <script type="module" src="sakura.js"><\/script>\n</body>\n</html>`,.2,3.6,"HTML"],["style.css",`body {\n  margin: 0;\n  background: #000;\n}\ncanvas {\n  width: 100vw;\n  height: 100vh;\n  filter: drop-shadow(0 0 24px #ffb7d5);\n}`,3.9,6.4,"CSS"],["sakura.js",`import * as THREE from 'three';\n\nfunction grow(pos, dir, len, depth) {\n  const end = pos.clone().add(dir.setLength(len));\n  branches.push({ pos, end, depth });       // green skeleton\n  if (depth > 9) return blossoms.push(end);\n  for (let i = 0; i < 2 + (Math.random() < .4); i++)\n    grow(end, bend(dir, .6), len * .76, depth + 1);\n}\ngrow(root, UP, 2.4, 0);\ntree.wood({ bark: '#3b2a22' });            // wood\ntree.bloom({ pinks: SHADES, n: 34000 });  // blossoms\nwind.scatter(petals, { fall: true });       // petals`,6.7,14.8,"JavaScript"]];const X=e=>e.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");function J(e){return e.replace(/(\/\/.*$)|('[^']*')|\b(const|let|function|for|return|if|import|from|as|new)\b|(\b\d*\.?\d+\b)|([A-Za-z_]\w*)(?=\()|([{}()[\];,.=<>+*])/g,(e,t,o,n,a,r,s)=>`<span class="${t?"c":o?"s":n?"k":a?"nu":r?"f":"p"}">${X(e)}</span>`)}function Q(e){return X(e).replace(/(&lt;\/?)([\w!]+)/g,'$1<span class="tg">$2</span>').replace(/([\w-]+)=(".*?")/g,'<span class="at">$1</span>=<span class="s">$2</span>')}function ee(e){return X(e).replace(/^([\w#.\-]+)(\s*\{)/,'<span class="tg">$1</span>$2').replace(/^(\s+)([\w-]+):/,'$1<span class="pr">$2</span>:').replace(/(#[0-9a-f]{3,6}|\b\d+\w*)/gi,'<span class="nu">$1</span>')}const te=[Q,ee,J];const oe=document.getElementById("code"),ne=[...document.querySelectorAll("#ftabs div")],ae=[...document.querySelectorAll("#side div[data-f]")];let re="";function se(e){let t=0;Z.forEach((o,n)=>{if(e>=o[2]-.15)t=n});const[o,n,a,r,i]=Z[t],l=Math.floor(n.length*s((e-a)/(r-a),0,1));const c=n.slice(0,l).split("\n"),d=e<r||Math.floor(e*2.5)%2===0;const f=t+":"+l+":"+d;if(f===re)return;re=f;const u=Math.max(0,c.length-17);oe.innerHTML=c.slice(u).map((e,o)=>{const n=o+u,a=n===c.length-1;return`<div class="ln${a?" cur":""}"><span class="n">${n+1}</span>${te[t](e)}${a&&d?'<span class="cur-b"></span>':""}</div>`}).join("");ne.forEach((e,o)=>e.className=o===t?"on":"");ae.forEach((e,o)=>e.className=o===t?"on":"");document.getElementById("lang").textContent=i;document.getElementById("pos").textContent=`Ln ${c.length}, Col ${c[c.length-1].length+1}`}const ie=[...document.querySelectorAll("#tabs b")],le=document.getElementById("prog"),ce=document.getElementById("clock");function de(e,t){if(t===undefined)t=e;P.uTime.value=e;const o=l(.35,5,e),n=l(4.6,7.8,e),a=l(7.6,11.6,e);P.uGrow.value=o*1.02;P.uWood.value=n*1.02;P.uBloom.value=a*1.12;const s=.5+t*.2,c=i(10.5,12.5,l(0,8,t))-4.6*l(12.6,16,t)**1.3;const d=i(1.2,3.6,l(0,9,t))+.2*l(12.6,16,t);g.position.set(Math.cos(s)*c,d,Math.sin(s)*c);g.lookAt(0,i(1.4,3,l(.5,6,t))+1.3*l(12.6,16,t),0);w.intensity=i(.15,1.1,n);y.intensity=2.2*n;S.intensity=1.6*l(7,9,e);q.opacity=l(0,.6,e)*(1-n)*.7;V.opacity=n;H.material.opacity=n*.9;K.material.opacity=l(0,.8,e)*(1-l(4,6,e))*.6;K.scale.setScalar(1+e*.08);U.material.opacity=l(8,10,e)*.5;const f=l(10.4,11.6,e);k.forEach((t,o)=>{const n=((e-10.2)*t.sp+t.o)%6,a=Math.max(0,n);const r=t.y-a*1,s=Math.sin(e*.9+t.ph)*t.sw+a*.55,i=Math.cos(e*.7+t.ph)*t.sw*.6;_.position.set(t.x+s,Math.max(.05,r),t.z+i);_.rotation.set(t.rx+e*2.1*t.sp,t.ry+e*1.4,e*1.7+t.ph);const l=f*(r>.05?1:0)*(e>10.2?1:0);_.scale.setScalar(l);_.updateMatrix();$.setMatrixAt(o,_.matrix)});$.instanceMatrix.needsUpdate=true;L.material.uniforms.uT.value=l(10.8,16,e)*.9;Y.strength=i(.85,.55,n)+.1*a-.15*l(12.6,16,e);O.render();const u=e<4.6?0:e<7.6?1:e<10.6?2:3;ie.forEach((e,t)=>e.className=t<u?"done":t===u?"on":"");le.style.width=e/r*684+"px";ce.textContent="00:"+String(Math.floor(e)).padStart(2,"0");se(e)}window.setTime=de;window.ready=document.fonts.ready.then(()=>{de(0);return{branches:b.length,tips:x.length,blossoms:D.length}});if(!navigator.webdriver){const e=performance.now();const t=o=>{de((o-e)/1e3%r);requestAnimationFrame(t)};window.ready.then(()=>requestAnimationFrame(t))}</script></body></html>
